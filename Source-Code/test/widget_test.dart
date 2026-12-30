@@ -10,6 +10,12 @@ void main() {
     expect(find.byIcon(Icons.school_rounded), findsOneWidget);
 
     await tester.pump(const Duration(milliseconds: 1900));
+    expect(find.text('Welcome to SkillFlow'), findsOneWidget);
+    expect(find.text('Get Started'), findsOneWidget);
+    expect(find.text('Login'), findsOneWidget);
+
+    await tester.tap(find.text('Get Started'));
+    await tester.pump();
     expect(find.text('Good morning'), findsOneWidget);
     expect(find.text('Explore'), findsOneWidget);
     expect(find.text('Learning'), findsOneWidget);

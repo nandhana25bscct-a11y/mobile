@@ -5,6 +5,7 @@ import 'screens/home_screen.dart';
 import 'screens/learning_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/splash_screen.dart';
+import 'screens/welcome_screen.dart';
 import 'theme/app_theme.dart';
 
 class SkillFlowApp extends StatefulWidget {
@@ -17,6 +18,7 @@ class SkillFlowApp extends StatefulWidget {
 class _SkillFlowAppState extends State<SkillFlowApp> {
   int _selectedIndex = 0;
   bool _showSplash = true;
+  bool _showWelcome = true;
 
   @override
   Widget build(BuildContext context) {
@@ -35,6 +37,11 @@ class _SkillFlowAppState extends State<SkillFlowApp> {
       themeMode: ThemeMode.light,
       home: _showSplash
           ? SplashScreen(onFinished: () => setState(() => _showSplash = false))
+          : _showWelcome
+          ? WelcomeScreen(
+              onGetStarted: () => setState(() => _showWelcome = false),
+              onLogin: () => setState(() => _showWelcome = false),
+            )
           : Scaffold(
               body: IndexedStack(index: _selectedIndex, children: destinations),
               bottomNavigationBar: NavigationBar(
