@@ -20,11 +20,24 @@ class SkillFlowApp extends StatefulWidget {
 
 class _SkillFlowAppState extends State<SkillFlowApp> {
   int _selectedIndex = 0;
+  String _userName = 'Learner';
+  String _userEmail = 'learner@skillflow.app';
+  String _userPhone = '+1 555 0100';
   bool _showSplash = true;
   bool _showWelcome = true;
   bool _showRegistration = false;
   bool _showLogin = false;
   bool _showForgotPassword = false;
+
+  void _logout() {
+    setState(() {
+      _selectedIndex = 0;
+      _showWelcome = true;
+      _showRegistration = false;
+      _showLogin = false;
+      _showForgotPassword = false;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +45,12 @@ class _SkillFlowAppState extends State<SkillFlowApp> {
       const HomeScreen(),
       const ExploreScreen(),
       const SavedScreen(),
-      const ProfileScreen(),
+      ProfileScreen(
+        name: _userName,
+        email: _userEmail,
+        phone: _userPhone,
+        onLogout: _logout,
+      ),
     ];
 
     return MaterialApp(
@@ -60,7 +78,12 @@ class _SkillFlowAppState extends State<SkillFlowApp> {
                 _showRegistration = false;
                 _showWelcome = true;
               }),
-              onRegistered: () => setState(() => _showRegistration = false),
+              onRegistered: (name, email, phone) => setState(() {
+                _userName = name;
+                _userEmail = email;
+                _userPhone = phone;
+                _showRegistration = false;
+              }),
             )
           : _showLogin
           ? LoginScreen(
@@ -68,7 +91,10 @@ class _SkillFlowAppState extends State<SkillFlowApp> {
                 _showLogin = false;
                 _showWelcome = true;
               }),
-              onLoggedIn: () => setState(() => _showLogin = false),
+              onLoggedIn: (email) => setState(() {
+                _userEmail = email;
+                _showLogin = false;
+              }),
               onForgotPassword: () => setState(() {
                 _showLogin = false;
                 _showForgotPassword = true;

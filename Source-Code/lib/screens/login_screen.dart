@@ -8,7 +8,7 @@ class LoginScreen extends StatefulWidget {
     required this.onForgotPassword,
   });
 
-  final VoidCallback onLoggedIn;
+  final void Function(String email) onLoggedIn;
   final VoidCallback onBack;
   final VoidCallback onForgotPassword;
 
@@ -18,7 +18,14 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
+  final _emailController = TextEditingController();
   bool _obscurePassword = true;
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -54,6 +61,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 const SizedBox(height: 32),
                 TextFormField(
                   key: const Key('loginEmailField'),
+                  controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
                   textInputAction: TextInputAction.next,
                   decoration: const InputDecoration(
@@ -138,7 +146,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   void _submit() {
     if (_formKey.currentState?.validate() ?? false) {
-      widget.onLoggedIn();
+      widget.onLoggedIn(_emailController.text.trim());
     }
   }
 }

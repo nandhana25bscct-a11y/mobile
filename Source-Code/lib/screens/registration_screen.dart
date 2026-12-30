@@ -7,7 +7,7 @@ class RegistrationScreen extends StatefulWidget {
     required this.onBack,
   });
 
-  final VoidCallback onRegistered;
+  final void Function(String name, String email, String phone) onRegistered;
   final VoidCallback onBack;
 
   @override
@@ -16,7 +16,20 @@ class RegistrationScreen extends StatefulWidget {
 
 class _RegistrationScreenState extends State<RegistrationScreen> {
   final _formKey = GlobalKey<FormState>();
+  final _nameController = TextEditingController();
+  final _emailController = TextEditingController();
+  final _phoneController = TextEditingController();
+  final _passwordController = TextEditingController();
   bool _obscurePassword = true;
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _emailController.dispose();
+    _phoneController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -52,6 +65,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 const SizedBox(height: 28),
                 TextFormField(
                   key: const Key('nameField'),
+                  controller: _nameController,
                   textInputAction: TextInputAction.next,
                   textCapitalization: TextCapitalization.words,
                   decoration: const InputDecoration(
@@ -68,6 +82,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 const SizedBox(height: 16),
                 TextFormField(
                   key: const Key('emailField'),
+                  controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
                   textInputAction: TextInputAction.next,
                   decoration: const InputDecoration(
@@ -87,6 +102,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 const SizedBox(height: 16),
                 TextFormField(
                   key: const Key('phoneField'),
+                  controller: _phoneController,
                   keyboardType: TextInputType.phone,
                   textInputAction: TextInputAction.next,
                   decoration: const InputDecoration(
@@ -106,6 +122,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 const SizedBox(height: 16),
                 TextFormField(
                   key: const Key('passwordField'),
+                  controller: _passwordController,
                   obscureText: _obscurePassword,
                   textInputAction: TextInputAction.done,
                   decoration: InputDecoration(
@@ -162,7 +179,11 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
 
   void _submit() {
     if (_formKey.currentState?.validate() ?? false) {
-      widget.onRegistered();
+      widget.onRegistered(
+        _nameController.text.trim(),
+        _emailController.text.trim(),
+        _phoneController.text.trim(),
+      );
     }
   }
 }

@@ -49,11 +49,20 @@ void main() {
 
     await tester.tap(find.text('Profile'));
     await tester.pump();
-    expect(find.text('Learner'), findsOneWidget);
+    expect(find.text('Alex Learner'), findsWidgets);
+    expect(find.text('alex@example.com'), findsWidgets);
+    expect(find.text('5551234567'), findsWidgets);
 
-    await tester.tap(find.text('Home'));
+    await tester.drag(
+      find.byType(Scrollable).last,
+      const Offset(0, -600),
+    );
     await tester.pump();
-    expect(find.text('Good morning'), findsOneWidget);
+    expect(find.byKey(const Key('logoutButton')), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('logoutButton')));
+    await tester.pump();
+    expect(find.text('Welcome to SkillFlow'), findsOneWidget);
 
     final materialApp = tester.widget<MaterialApp>(find.byType(MaterialApp));
     expect(materialApp.theme?.colorScheme.primary, const Color(0xFF1565C0));
