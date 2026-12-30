@@ -18,8 +18,24 @@ void main() {
     await tester.pump();
     expect(find.text('Good morning'), findsOneWidget);
     expect(find.text('Explore'), findsOneWidget);
-    expect(find.text('Learning'), findsOneWidget);
+    expect(find.text('Saved'), findsOneWidget);
     expect(find.text('Profile'), findsOneWidget);
+
+    await tester.tap(find.text('Explore'));
+    await tester.pump();
+    expect(find.text('Search skills'), findsOneWidget);
+
+    await tester.tap(find.text('Saved'));
+    await tester.pump();
+    expect(find.text('Flutter Foundations'), findsOneWidget);
+
+    await tester.tap(find.text('Profile'));
+    await tester.pump();
+    expect(find.text('Learner'), findsOneWidget);
+
+    await tester.tap(find.text('Home'));
+    await tester.pump();
+    expect(find.text('Good morning'), findsOneWidget);
 
     final materialApp = tester.widget<MaterialApp>(find.byType(MaterialApp));
     expect(materialApp.theme?.colorScheme.primary, const Color(0xFF1565C0));

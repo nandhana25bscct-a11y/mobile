@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import 'screens/explore_screen.dart';
 import 'screens/home_screen.dart';
-import 'screens/learning_screen.dart';
 import 'screens/profile_screen.dart';
+import 'screens/saved_screen.dart';
 import 'screens/splash_screen.dart';
 import 'screens/welcome_screen.dart';
 import 'theme/app_theme.dart';
@@ -25,7 +25,7 @@ class _SkillFlowAppState extends State<SkillFlowApp> {
     final destinations = <Widget>[
       const HomeScreen(),
       const ExploreScreen(),
-      const LearningScreen(),
+      const SavedScreen(),
       const ProfileScreen(),
     ];
 
@@ -60,9 +60,9 @@ class _SkillFlowAppState extends State<SkillFlowApp> {
                     label: 'Explore',
                   ),
                   NavigationDestination(
-                    icon: Icon(Icons.school_outlined),
-                    selectedIcon: Icon(Icons.school),
-                    label: 'Learning',
+                    icon: Icon(Icons.bookmark_outline),
+                    selectedIcon: Icon(Icons.bookmark),
+                    label: 'Saved',
                   ),
                   NavigationDestination(
                     icon: Icon(Icons.person_outline),
