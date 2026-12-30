@@ -6,8 +6,27 @@ import 'package:skill_flow/screens/course_details_screen.dart';
 import 'package:skill_flow/screens/training_centres_screen.dart';
 import 'package:skill_flow/screens/explore_screen.dart';
 import 'package:skill_flow/screens/course_comparison_screen.dart';
+import 'package:skill_flow/screens/saved_screen.dart';
+import 'package:skill_flow/services/favourite_store.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  SharedPreferences.setMockInitialValues({});
+
+  testWidgets('Heart button saves and removes a course locally', (
+    tester,
+  ) async {
+    await FavouriteStore.instance.toggle('Flutter App Development');
+    await tester.pump();
+
+    await tester.pumpWidget(const MaterialApp(home: SavedScreen()));
+    await tester.pump();
+    expect(find.text('Flutter App Development'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('remove_Flutter App Development')));
+    await tester.pump();
+    expect(find.text('No favourite courses yet'), findsOneWidget);
+  });
   testWidgets('Course comparison shows fees duration and timings', (
     tester,
   ) async {
@@ -133,7 +152,7 @@ void main() {
 
     await tester.tap(find.text('Saved'));
     await tester.pump();
-    expect(find.text('Flutter Foundations'), findsOneWidget);
+    expect(find.text('No favourite courses yet'), findsOneWidget);
 
     await tester.tap(find.text('Profile'));
     await tester.pump();

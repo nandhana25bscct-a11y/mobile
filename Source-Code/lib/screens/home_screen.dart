@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../widgets/skill_flow_logo.dart';
+import '../services/favourite_store.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -163,7 +164,26 @@ class _HomeScreenState extends State<HomeScreen> {
                       style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
                     subtitle: Text('${course.category} · ${course.lessons}'),
-                    trailing: const Icon(Icons.chevron_right),
+                    trailing: AnimatedBuilder(
+                      animation: FavouriteStore.instance,
+                      builder: (context, _) => Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          IconButton(
+                            key: Key('home_heart_${course.title}'),
+                            tooltip: 'Favourite ${course.title}',
+                            icon: Icon(
+                              FavouriteStore.instance.contains(course.title)
+                                  ? Icons.favorite
+                                  : Icons.favorite_border,
+                            ),
+                            onPressed: () =>
+                                FavouriteStore.instance.toggle(course.title),
+                          ),
+                          const Icon(Icons.chevron_right),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               ),

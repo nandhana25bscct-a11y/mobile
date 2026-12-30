@@ -9,6 +9,7 @@ import 'screens/registration_screen.dart';
 import 'screens/saved_screen.dart';
 import 'screens/splash_screen.dart';
 import 'screens/welcome_screen.dart';
+import 'services/favourite_store.dart';
 import 'theme/app_theme.dart';
 
 class SkillFlowApp extends StatefulWidget {
@@ -28,6 +29,12 @@ class _SkillFlowAppState extends State<SkillFlowApp> {
   bool _showRegistration = false;
   bool _showLogin = false;
   bool _showForgotPassword = false;
+
+  @override
+  void initState() {
+    super.initState();
+    FavouriteStore.instance.load();
+  }
 
   void _logout() {
     setState(() {

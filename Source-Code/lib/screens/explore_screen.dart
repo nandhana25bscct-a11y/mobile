@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'course_details_screen.dart';
 import 'course_comparison_screen.dart';
 import 'training_centres_screen.dart';
+import '../services/favourite_store.dart';
 
 class ExploreScreen extends StatefulWidget {
   const ExploreScreen({super.key});
@@ -469,7 +470,30 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     subtitle: Text(
                       '${course.category} · ${course.level} · ${course.duration}',
                     ),
-                    trailing: const Icon(Icons.chevron_right),
+                    trailing: AnimatedBuilder(
+                      animation: FavouriteStore.instance,
+                      builder: (context, _) => Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          IconButton(
+                            key: Key('heart_${course.title}'),
+                            tooltip:
+                                FavouriteStore.instance.contains(course.title)
+                                ? 'Remove ${course.title} from favourites'
+                                : 'Save ${course.title} to favourites',
+                            icon: Icon(
+                              FavouriteStore.instance.contains(course.title)
+                                  ? Icons.favorite
+                                  : Icons.favorite_border,
+                              color: Theme.of(context).colorScheme.primary,
+                            ),
+                            onPressed: () =>
+                                FavouriteStore.instance.toggle(course.title),
+                          ),
+                          const Icon(Icons.chevron_right),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               ),
