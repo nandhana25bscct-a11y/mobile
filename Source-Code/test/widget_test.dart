@@ -35,6 +35,11 @@ void main() {
     await tester.tap(find.byKey(const Key('createAccountButton')));
     await tester.pump();
     expect(find.text('Good morning'), findsOneWidget);
+    expect(find.text('Featured Courses'), findsOneWidget);
+    expect(find.byKey(const Key('homeSearchField')), findsOneWidget);
+    await tester.enterText(find.byKey(const Key('homeSearchField')), 'Data');
+    await tester.pump();
+    expect(find.text('Data Analytics'), findsOneWidget);
     expect(find.text('Explore'), findsOneWidget);
     expect(find.text('Saved'), findsOneWidget);
     expect(find.text('Profile'), findsOneWidget);
@@ -53,10 +58,7 @@ void main() {
     expect(find.text('alex@example.com'), findsWidgets);
     expect(find.text('5551234567'), findsWidgets);
 
-    await tester.drag(
-      find.byType(Scrollable).last,
-      const Offset(0, -600),
-    );
+    await tester.drag(find.byType(Scrollable).last, const Offset(0, -600));
     await tester.pump();
     expect(find.byKey(const Key('logoutButton')), findsOneWidget);
 
