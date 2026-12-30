@@ -46,7 +46,13 @@ void main() {
 
     await tester.tap(find.text('Explore'));
     await tester.pump();
-    expect(find.text('Search skills'), findsOneWidget);
+    expect(find.byKey(const Key('courseSearchField')), findsOneWidget);
+    await tester.enterText(
+      find.byKey(const Key('courseSearchField')),
+      'Flutter',
+    );
+    await tester.pump();
+    expect(find.text('Flutter App Development'), findsOneWidget);
 
     await tester.tap(find.text('Saved'));
     await tester.pump();
