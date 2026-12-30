@@ -69,6 +69,8 @@ void main() {
     expect(find.text('Nearby'), findsOneWidget);
     expect(find.text('Online'), findsOneWidget);
     expect(find.text('SkillHub Academy'), findsOneWidget);
+    expect(find.text('Student review'), findsWidgets);
+    expect(find.textContaining('Great instructors'), findsOneWidget);
 
     await tester.tap(find.text('Online'));
     await tester.pump();

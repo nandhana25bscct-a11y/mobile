@@ -16,18 +16,24 @@ class _TrainingCentresScreenState extends State<TrainingCentresScreen> {
       location: 'Downtown · 2.5 km',
       courses: '12 courses',
       rating: '4.8',
+      reviews: '128 reviews',
+      review: 'Great instructors and very practical lessons.',
     ),
     (
       name: 'FutureTech Centre',
       location: 'West Campus · 4.1 km',
       courses: '9 courses',
       rating: '4.6',
+      reviews: '96 reviews',
+      review: 'Helpful staff and a modern learning environment.',
     ),
     (
       name: 'Creative Learning Lab',
       location: 'City Center · 5.8 km',
       courses: '7 courses',
       rating: '4.9',
+      reviews: '74 reviews',
+      review: 'Excellent design courses with clear projects.',
     ),
   ];
 
@@ -37,18 +43,24 @@ class _TrainingCentresScreenState extends State<TrainingCentresScreen> {
       location: 'Live and recorded classes',
       courses: '24 courses',
       rating: '4.9',
+      reviews: '215 reviews',
+      review: 'Flexible schedules and engaging live sessions.',
     ),
     (
       name: 'Global Code Academy',
       location: 'Remote · Worldwide',
       courses: '18 courses',
       rating: '4.7',
+      reviews: '162 reviews',
+      review: 'Strong coding support and useful course resources.',
     ),
     (
       name: 'Digital Skills Studio',
       location: 'Virtual workshops',
       courses: '14 courses',
       rating: '4.8',
+      reviews: '103 reviews',
+      review: 'Creative workshops that were easy to follow.',
     ),
   ];
 
@@ -132,19 +144,51 @@ class _TrainingCentresScreenState extends State<TrainingCentresScreen> {
                                     const SizedBox(width: 4),
                                     Text(centre.courses),
                                     const Spacer(),
-                                    const Icon(
-                                      Icons.star,
-                                      size: 18,
-                                      color: Color(0xFFFFB300),
-                                    ),
-                                    const SizedBox(width: 4),
-                                    Text(
-                                      centre.rating,
-                                      style: const TextStyle(
-                                        fontWeight: FontWeight.w700,
+                                    for (var i = 0; i < 5; i++)
+                                      Icon(
+                                        i < double.parse(centre.rating).round()
+                                            ? Icons.star
+                                            : Icons.star_border,
+                                        size: 16,
+                                        color: const Color(0xFFFFB300),
                                       ),
-                                    ),
                                   ],
+                                ),
+                                const SizedBox(height: 6),
+                                Text(
+                                  '${centre.rating} · ${centre.reviews}',
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                                Container(
+                                  width: double.infinity,
+                                  padding: const EdgeInsets.all(10),
+                                  decoration: BoxDecoration(
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .surfaceContainerHighest,
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      const Text(
+                                        'Student review',
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 4),
+                                      Text(
+                                        '"${centre.review}"',
+                                        style: const TextStyle(height: 1.35),
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ],
                             ),

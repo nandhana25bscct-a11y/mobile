@@ -106,18 +106,24 @@ class _ExploreScreenState extends State<ExploreScreen> {
       location: 'Downtown, 2.5 km',
       fees: '\$120 / course',
       rating: '4.8',
+      reviews: '128 reviews',
+      review: 'Great instructors and very practical lessons.',
     ),
     (
       name: 'FutureTech Centre',
       location: 'West Campus, 4.1 km',
       fees: '\$95 / course',
       rating: '4.6',
+      reviews: '96 reviews',
+      review: 'Helpful staff and a modern learning environment.',
     ),
     (
       name: 'Creative Learning Lab',
       location: 'City Center, 5.8 km',
       fees: '\$150 / course',
       rating: '4.9',
+      reviews: '74 reviews',
+      review: 'Excellent design courses with clear projects.',
     ),
   ];
 
