@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'course_details_screen.dart';
+import 'course_comparison_screen.dart';
 import 'training_centres_screen.dart';
 
 class ExploreScreen extends StatefulWidget {
@@ -402,10 +403,28 @@ class _ExploreScreenState extends State<ExploreScreen> {
             },
           ),
           const SizedBox(height: 20),
-          Text(
-            'Available Skill Courses',
-            style: Theme.of(context).textTheme.titleLarge
-                ?.copyWith(fontWeight: FontWeight.w700),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'Available Skill Courses',
+                  style: Theme.of(context).textTheme.titleLarge
+                      ?.copyWith(fontWeight: FontWeight.w700),
+                ),
+              ),
+              TextButton.icon(
+                key: const Key('compareCoursesButton'),
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => const CourseComparisonScreen(),
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.compare_arrows),
+                label: const Text('Compare'),
+              ),
+            ],
           ),
           const SizedBox(height: 4),
           Text(

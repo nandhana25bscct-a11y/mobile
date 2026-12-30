@@ -5,8 +5,21 @@ import 'package:material_ui/material_ui.dart';
 import 'package:skill_flow/screens/course_details_screen.dart';
 import 'package:skill_flow/screens/training_centres_screen.dart';
 import 'package:skill_flow/screens/explore_screen.dart';
+import 'package:skill_flow/screens/course_comparison_screen.dart';
 
 void main() {
+  testWidgets('Course comparison shows fees duration and timings', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const MaterialApp(home: CourseComparisonScreen()));
+
+    expect(find.byKey(const Key('courseComparisonTable')), findsOneWidget);
+    expect(find.text('Fees'), findsOneWidget);
+    expect(find.text('Duration'), findsOneWidget);
+    expect(find.text('Timings'), findsOneWidget);
+    expect(find.text('\$149'), findsOneWidget);
+    expect(find.text('Mon & Wed · 6 PM'), findsOneWidget);
+  });
   testWidgets('Course filters open and can apply a location and budget', (
     tester,
   ) async {
