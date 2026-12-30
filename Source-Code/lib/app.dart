@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'screens/explore_screen.dart';
 import 'screens/course_comparison_screen.dart';
 import 'screens/course_details_screen.dart';
+import 'screens/enrollment_screen.dart';
 import 'screens/forgot_password_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/login_screen.dart';
@@ -153,6 +154,18 @@ class _SkillFlowAppState extends State<SkillFlowApp> {
               fees: arguments['fees'] as String? ?? 'Free',
               duration: arguments['duration'] as String? ?? 'Self-paced',
               eligibility: arguments['eligibility'] as String? ?? 'Open to all',
+            ),
+            settings: settings,
+          );
+        }
+        if (settings.name == '/enroll') {
+          final arguments =
+              settings.arguments as Map<String, String>? ?? {};
+          return MaterialPageRoute<void>(
+            builder: (_) => EnrollmentScreen(
+              courseTitle:
+                  arguments['title'] ?? 'SkillFlow Course',
+              fees: arguments['fees'] ?? 'Free',
             ),
             settings: settings,
           );

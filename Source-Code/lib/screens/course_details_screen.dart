@@ -83,8 +83,12 @@ class CourseDetailsScreen extends StatelessWidget {
               child: FilledButton(
                 key: const Key('enrollButton'),
                 onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('$title added to your learning')),
+                  Navigator.of(context).pushNamed(
+                    '/enroll',
+                    arguments: {
+                      'title': title,
+                      'fees': fees,
+                    },
                   );
                 },
                 child: const Text(
