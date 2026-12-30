@@ -1,8 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'course_details_screen.dart';
-import 'course_comparison_screen.dart';
-import 'training_centres_screen.dart';
 import '../services/favourite_store.dart';
 
 class ExploreScreen extends StatefulWidget {
@@ -422,11 +419,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
               TextButton.icon(
                 key: const Key('compareCoursesButton'),
                 onPressed: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => const CourseComparisonScreen(),
-                    ),
-                  );
+                  Navigator.of(context).pushNamed('/compare-courses');
                 },
                 icon: const Icon(Icons.compare_arrows),
                 label: const Text('Compare'),
@@ -455,17 +448,16 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 child: Card(
                   child: ListTile(
                     onTap: () {
-                      Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) => CourseDetailsScreen(
-                            title: course.title,
-                            category: course.category,
-                            icon: course.icon,
-                            fees: course.fees,
-                            duration: course.duration,
-                            eligibility: course.eligibility,
-                          ),
-                        ),
+                      Navigator.of(context).pushNamed(
+                        '/course-details',
+                        arguments: {
+                          'title': course.title,
+                          'category': course.category,
+                          'icon': course.icon,
+                          'fees': course.fees,
+                          'duration': course.duration,
+                          'eligibility': course.eligibility,
+                        },
                       );
                     },
                     leading: CircleAvatar(child: Icon(course.icon)),
@@ -516,11 +508,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
               TextButton(
                 key: const Key('viewTrainingCentresButton'),
                 onPressed: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => const TrainingCentresScreen(),
-                    ),
-                  );
+                  Navigator.of(context).pushNamed('/training-centres');
                 },
                 child: const Text('View all'),
               ),
