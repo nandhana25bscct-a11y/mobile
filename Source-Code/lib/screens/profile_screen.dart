@@ -70,8 +70,20 @@ class ProfileScreen extends StatelessWidget {
                   title: const Text('Settings'),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Settings opened')),
+                    showDialog<void>(
+                      context: context,
+                      builder: (dialogContext) => AlertDialog(
+                        title: const Text('Settings'),
+                        content: const Text(
+                          'Notifications, learning preferences, and account settings are available here.',
+                        ),
+                        actions: [
+                          TextButton(
+                            onPressed: () => Navigator.pop(dialogContext),
+                            child: const Text('Close'),
+                          ),
+                        ],
+                      ),
                     );
                   },
                 ),
@@ -81,8 +93,20 @@ class ProfileScreen extends StatelessWidget {
                   title: const Text('Help and support'),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Help and support opened')),
+                    showDialog<void>(
+                      context: context,
+                      builder: (dialogContext) => AlertDialog(
+                        title: const Text('Help and support'),
+                        content: const Text(
+                          'For SkillFlow help, contact support@skillflow.app.',
+                        ),
+                        actions: [
+                          TextButton(
+                            onPressed: () => Navigator.pop(dialogContext),
+                            child: const Text('Close'),
+                          ),
+                        ],
+                      ),
                     );
                   },
                 ),

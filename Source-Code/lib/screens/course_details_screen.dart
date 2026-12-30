@@ -85,10 +85,7 @@ class CourseDetailsScreen extends StatelessWidget {
                 onPressed: () {
                   Navigator.of(context).pushNamed(
                     '/enroll',
-                    arguments: {
-                      'title': title,
-                      'fees': fees,
-                    },
+                    arguments: {'title': title, 'fees': fees},
                   );
                 },
                 child: const Text(

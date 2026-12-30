@@ -8,10 +8,42 @@ import 'package:skill_flow/screens/explore_screen.dart';
 import 'package:skill_flow/screens/course_comparison_screen.dart';
 import 'package:skill_flow/screens/saved_screen.dart';
 import 'package:skill_flow/services/favourite_store.dart';
+import 'package:skill_flow/screens/enrollment_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   SharedPreferences.setMockInitialValues({});
+
+  testWidgets('Enrollment form validates and confirms enrollment', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: EnrollmentScreen(
+          courseTitle: 'Flutter App Development',
+          fees: '\$149',
+        ),
+      ),
+    );
+
+    expect(find.text('Enroll in Course'), findsOneWidget);
+    await tester.enterText(
+      find.byKey(const Key('enrollmentNameField')),
+      'Alex Learner',
+    );
+    await tester.enterText(
+      find.byKey(const Key('enrollmentEmailField')),
+      'alex@example.com',
+    );
+    await tester.enterText(
+      find.byKey(const Key('enrollmentPhoneField')),
+      '5551234567',
+    );
+    await tester.tap(find.byKey(const Key('submitEnrollmentButton')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Enrollment confirmed'), findsOneWidget);
+  });
 
   testWidgets('Heart button saves and removes a course locally', (
     tester,

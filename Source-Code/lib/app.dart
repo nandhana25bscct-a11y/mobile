@@ -159,12 +159,10 @@ class _SkillFlowAppState extends State<SkillFlowApp> {
           );
         }
         if (settings.name == '/enroll') {
-          final arguments =
-              settings.arguments as Map<String, String>? ?? {};
+          final arguments = settings.arguments as Map<String, String>? ?? {};
           return MaterialPageRoute<void>(
             builder: (_) => EnrollmentScreen(
-              courseTitle:
-                  arguments['title'] ?? 'SkillFlow Course',
+              courseTitle: arguments['title'] ?? 'SkillFlow Course',
               fees: arguments['fees'] ?? 'Free',
             ),
             settings: settings,

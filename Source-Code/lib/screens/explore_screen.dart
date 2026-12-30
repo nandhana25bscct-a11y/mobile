@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../services/favourite_store.dart';
 
@@ -105,6 +106,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
       rating: '4.8',
       reviews: '128 reviews',
       review: 'Great instructors and very practical lessons.',
+      address: '24 Market Street, Downtown',
     ),
     (
       name: 'FutureTech Centre',
@@ -113,6 +115,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
       rating: '4.6',
       reviews: '96 reviews',
       review: 'Helpful staff and a modern learning environment.',
+      address: '80 Innovation Avenue, West Campus',
     ),
     (
       name: 'Creative Learning Lab',
@@ -121,6 +124,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
       rating: '4.9',
       reviews: '74 reviews',
       review: 'Excellent design courses with clear projects.',
+      address: '15 Arts Lane, City Center',
     ),
   ];
 
@@ -589,6 +593,31 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                     ),
                                   ),
                                 ],
+                              ),
+                              const SizedBox(height: 10),
+                              SizedBox(
+                                width: double.infinity,
+                                child: OutlinedButton.icon(
+                                  key: Key(
+                                    'explore_view_location_${centre.name}',
+                                  ),
+                                  onPressed: () async {
+                                    final uri = Uri.https(
+                                      'www.google.com',
+                                      '/maps/search/',
+                                      {'api': '1', 'query': centre.address},
+                                    );
+                                    await launchUrl(
+                                      uri,
+                                      mode: LaunchMode.externalApplication,
+                                    );
+                                  },
+                                  icon: const Icon(
+                                    Icons.map_outlined,
+                                    size: 18,
+                                  ),
+                                  label: const Text('View Location'),
+                                ),
                               ),
                             ],
                           ),

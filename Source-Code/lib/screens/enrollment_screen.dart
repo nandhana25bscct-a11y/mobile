@@ -32,9 +32,8 @@ class _EnrollmentScreenState extends State<EnrollmentScreen> {
               children: [
                 Text(
                   widget.courseTitle,
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.w800,
-                      ),
+                  style: Theme.of(context).textTheme.headlineSmall
+                      ?.copyWith(fontWeight: FontWeight.w800),
                 ),
                 const SizedBox(height: 6),
                 Text(
@@ -52,10 +51,9 @@ class _EnrollmentScreenState extends State<EnrollmentScreen> {
                     labelText: 'Full name',
                     prefixIcon: Icon(Icons.person_outline),
                   ),
-                  validator: (value) =>
-                      value == null || value.trim().isEmpty
-                          ? 'Enter your name'
-                          : null,
+                  validator: (value) => value == null || value.trim().isEmpty
+                      ? 'Enter your name'
+                      : null,
                 ),
                 const SizedBox(height: 16),
                 TextFormField(
@@ -87,16 +85,15 @@ class _EnrollmentScreenState extends State<EnrollmentScreen> {
                   ),
                   validator: (value) =>
                       value == null ||
-                              value.replaceAll(RegExp(r'\D'), '').length < 7
-                          ? 'Enter a valid phone number'
-                          : null,
+                          value.replaceAll(RegExp(r'\D'), '').length < 7
+                      ? 'Enter a valid phone number'
+                      : null,
                 ),
                 const SizedBox(height: 20),
                 Text(
                   'Preferred schedule',
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
+                  style: Theme.of(context).textTheme.titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 8),
                 DropdownButtonFormField<String>(

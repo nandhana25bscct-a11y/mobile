@@ -154,8 +154,21 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Card(
                   child: ListTile(
                     onTap: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('${course.title} selected')),
+                      final fees = switch (course.title) {
+                        'Flutter App Development' => '\$149',
+                        'UI/UX Design Basics' => '\$89',
+                        _ => '\$139',
+                      };
+                      Navigator.of(context).pushNamed(
+                        '/course-details',
+                        arguments: {
+                          'title': course.title,
+                          'category': course.category,
+                          'icon': course.icon,
+                          'fees': fees,
+                          'duration': course.lessons,
+                          'eligibility': 'Open to learners',
+                        },
                       );
                     },
                     leading: CircleAvatar(child: Icon(course.icon)),

@@ -1,4 +1,25 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+Future<void> _openExternalUrl(
+  BuildContext context,
+  Uri uri,
+  String fallbackMessage,
+) async {
+  final opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
+  if (!opened && context.mounted) {
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(fallbackMessage)));
+  }
+}
+
+Future<void> _openGoogleMaps(BuildContext context, String address) {
+  final uri = Uri.https('www.google.com', '/maps/search/', {
+    'api': '1',
+    'query': address,
+  });
+  return _openExternalUrl(context, uri, 'Could not open Google Maps');
+}
 
 class TrainingCentresScreen extends StatefulWidget {
   const TrainingCentresScreen({super.key});
@@ -203,14 +224,14 @@ class _TrainingCentresScreenState extends State<TrainingCentresScreen> {
                                         icon: Icons.phone_outlined,
                                         value: centre.phone,
                                         onTap: () {
-                                          ScaffoldMessenger.of(context)
-                                              .showSnackBar(
-                                                SnackBar(
-                                                  content: Text(
-                                                    'Call ${centre.phone}',
-                                                  ),
-                                                ),
-                                              );
+                                          _openExternalUrl(
+                                            context,
+                                            Uri(
+                                              scheme: 'tel',
+                                              path: centre.phone,
+                                            ),
+                                            'Could not open the phone app',
+                                          );
                                         },
                                       ),
                                       const SizedBox(height: 6),
@@ -218,14 +239,14 @@ class _TrainingCentresScreenState extends State<TrainingCentresScreen> {
                                         icon: Icons.email_outlined,
                                         value: centre.email,
                                         onTap: () {
-                                          ScaffoldMessenger.of(context)
-                                              .showSnackBar(
-                                                SnackBar(
-                                                  content: Text(
-                                                    'Email ${centre.email}',
-                                                  ),
-                                                ),
-                                              );
+                                          _openExternalUrl(
+                                            context,
+                                            Uri(
+                                              scheme: 'mailto',
+                                              path: centre.email,
+                                            ),
+                                            'Could not open the email app',
+                                          );
                                         },
                                       ),
                                       const SizedBox(height: 6),
@@ -233,14 +254,10 @@ class _TrainingCentresScreenState extends State<TrainingCentresScreen> {
                                         icon: Icons.location_on_outlined,
                                         value: centre.address,
                                         onTap: () {
-                                          ScaffoldMessenger.of(context)
-                                              .showSnackBar(
-                                                SnackBar(
-                                                  content: Text(
-                                                    'Open ${centre.address}',
-                                                  ),
-                                                ),
-                                              );
+                                          _openGoogleMaps(
+                                            context,
+                                            centre.address,
+                                          );
                                         },
                                       ),
                                     ],
@@ -251,21 +268,10 @@ class _TrainingCentresScreenState extends State<TrainingCentresScreen> {
                                   width: double.infinity,
                                   child: OutlinedButton.icon(
                                     key: Key('view_location_${centre.name}'),
-                                    onPressed: () {
-                                      ScaffoldMessenger.of(
-                                        context,
-                                      ).showSnackBar(
-                                        SnackBar(
-                                          content: Text(
-                                            '${centre.name}: ${centre.address}',
-                                          ),
-                                          action: SnackBarAction(
-                                            label: 'OK',
-                                            onPressed: () {},
-                                          ),
-                                        ),
-                                      );
-                                    },
+                                    onPressed: () => _openGoogleMaps(
+                                      context,
+                                      centre.address,
+                                    ),
                                     icon: const Icon(
                                       Icons.map_outlined,
                                       size: 19,
