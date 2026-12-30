@@ -4,6 +4,7 @@ import 'screens/explore_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/learning_screen.dart';
 import 'screens/profile_screen.dart';
+import 'screens/splash_screen.dart';
 import 'theme/app_theme.dart';
 
 class SkillFlowApp extends StatefulWidget {
@@ -15,6 +16,7 @@ class SkillFlowApp extends StatefulWidget {
 
 class _SkillFlowAppState extends State<SkillFlowApp> {
   int _selectedIndex = 0;
+  bool _showSplash = true;
 
   @override
   Widget build(BuildContext context) {
@@ -31,19 +33,38 @@ class _SkillFlowAppState extends State<SkillFlowApp> {
       theme: AppTheme.light,
       darkTheme: AppTheme.light,
       themeMode: ThemeMode.light,
-      home: Scaffold(
-        body: IndexedStack(index: _selectedIndex, children: destinations),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: _selectedIndex,
-          onDestinationSelected: (index) => setState(() => _selectedIndex = index),
-          destinations: const [
-            NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Home'),
-            NavigationDestination(icon: Icon(Icons.explore_outlined), selectedIcon: Icon(Icons.explore), label: 'Explore'),
-            NavigationDestination(icon: Icon(Icons.school_outlined), selectedIcon: Icon(Icons.school), label: 'Learning'),
-            NavigationDestination(icon: Icon(Icons.person_outline), selectedIcon: Icon(Icons.person), label: 'Profile'),
-          ],
-        ),
-      ),
+      home: _showSplash
+          ? SplashScreen(onFinished: () => setState(() => _showSplash = false))
+          : Scaffold(
+              body: IndexedStack(index: _selectedIndex, children: destinations),
+              bottomNavigationBar: NavigationBar(
+                selectedIndex: _selectedIndex,
+                onDestinationSelected: (index) =>
+                    setState(() => _selectedIndex = index),
+                destinations: const [
+                  NavigationDestination(
+                    icon: Icon(Icons.home_outlined),
+                    selectedIcon: Icon(Icons.home),
+                    label: 'Home',
+                  ),
+                  NavigationDestination(
+                    icon: Icon(Icons.explore_outlined),
+                    selectedIcon: Icon(Icons.explore),
+                    label: 'Explore',
+                  ),
+                  NavigationDestination(
+                    icon: Icon(Icons.school_outlined),
+                    selectedIcon: Icon(Icons.school),
+                    label: 'Learning',
+                  ),
+                  NavigationDestination(
+                    icon: Icon(Icons.person_outline),
+                    selectedIcon: Icon(Icons.person),
+                    label: 'Profile',
+                  ),
+                ],
+              ),
+            ),
     );
   }
 }

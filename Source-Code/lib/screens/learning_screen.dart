@@ -11,9 +11,8 @@ class LearningScreen extends StatelessWidget {
         children: [
           Text(
             'My Learning',
-            style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                  fontWeight: FontWeight.w800,
-                ),
+            style: Theme.of(context).textTheme.headlineMedium
+                ?.copyWith(fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 16),
           const Card(

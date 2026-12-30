@@ -6,6 +6,10 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   testWidgets('App shell renders navigation', (tester) async {
     await tester.pumpWidget(const SkillFlowApp());
+    expect(find.text('SkillFlow'), findsOneWidget);
+    expect(find.byIcon(Icons.school_rounded), findsOneWidget);
+
+    await tester.pump(const Duration(milliseconds: 1900));
     expect(find.text('Good morning'), findsOneWidget);
     expect(find.text('Explore'), findsOneWidget);
     expect(find.text('Learning'), findsOneWidget);
