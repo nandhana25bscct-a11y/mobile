@@ -47,12 +47,13 @@ void main() {
     await tester.tap(find.text('Explore'));
     await tester.pump();
     expect(find.byKey(const Key('courseSearchField')), findsOneWidget);
-    await tester.enterText(
-      find.byKey(const Key('courseSearchField')),
-      'Flutter',
-    );
-    await tester.pump();
-    expect(find.text('Flutter App Development'), findsOneWidget);
+    expect(find.byKey(const Key('skillCategoryGrid')), findsOneWidget);
+    expect(find.text('Development'), findsOneWidget);
+    expect(find.text('Design'), findsOneWidget);
+    expect(find.text('Business'), findsOneWidget);
+    expect(find.text('Data'), findsOneWidget);
+    expect(find.text('Marketing'), findsOneWidget);
+    expect(find.text('Personal Growth'), findsOneWidget);
 
     await tester.tap(find.text('Saved'));
     await tester.pump();

@@ -11,6 +11,15 @@ class _ExploreScreenState extends State<ExploreScreen> {
   final _searchController = TextEditingController();
   String _selectedCategory = 'All';
 
+  final _categories = const [
+    (title: 'Development', icon: Icons.code),
+    (title: 'Design', icon: Icons.palette_outlined),
+    (title: 'Business', icon: Icons.business_center_outlined),
+    (title: 'Data', icon: Icons.bar_chart),
+    (title: 'Marketing', icon: Icons.campaign_outlined),
+    (title: 'Personal Growth', icon: Icons.self_improvement),
+  ];
+
   final _courses = const [
     (
       title: 'Flutter App Development',
@@ -29,6 +38,16 @@ class _ExploreScreenState extends State<ExploreScreen> {
     ),
     (title: 'Data Analytics', category: 'Data', icon: Icons.bar_chart),
     (title: 'Python Programming', category: 'Development', icon: Icons.code),
+    (
+      title: 'Digital Marketing',
+      category: 'Marketing',
+      icon: Icons.campaign_outlined,
+    ),
+    (
+      title: 'Leadership Essentials',
+      category: 'Personal Growth',
+      icon: Icons.self_improvement,
+    ),
   ];
 
   @override
@@ -80,25 +99,61 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   ],
           ),
           const SizedBox(height: 20),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final category in const [
-                'All',
-                'Development',
-                'Design',
-                'Business',
-                'Data',
-              ])
-                ChoiceChip(
-                  label: Text(category),
-                  selected: _selectedCategory == category,
-                  onSelected: (_) {
-                    setState(() => _selectedCategory = category);
+          Text(
+            'Skill Categories',
+            style: Theme.of(context).textTheme.titleLarge
+                ?.copyWith(fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 12),
+          GridView.builder(
+            key: const Key('skillCategoryGrid'),
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: _categories.length,
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              crossAxisSpacing: 12,
+              mainAxisSpacing: 12,
+              childAspectRatio: 1.35,
+            ),
+            itemBuilder: (context, index) {
+              final category = _categories[index];
+              final isSelected = _selectedCategory == category.title;
+
+              return Card(
+                color: isSelected
+                    ? Theme.of(context).colorScheme.primaryContainer
+                    : null,
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(20),
+                  onTap: () {
+                    setState(
+                      () => _selectedCategory = isSelected
+                          ? 'All'
+                          : category.title,
+                    );
                   },
+                  child: Center(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          category.icon,
+                          size: 34,
+                          color: Theme.of(context).colorScheme.primary,
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          category.title,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(fontWeight: FontWeight.w700),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
-            ],
+              );
+            },
           ),
           const SizedBox(height: 20),
           Text(
