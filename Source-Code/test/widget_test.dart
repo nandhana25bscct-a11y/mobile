@@ -71,6 +71,9 @@ void main() {
     expect(find.text('SkillHub Academy'), findsOneWidget);
     expect(find.text('Student review'), findsWidgets);
     expect(find.textContaining('Great instructors'), findsOneWidget);
+    expect(find.text('+1 555 0101'), findsOneWidget);
+    expect(find.text('hello@skillhub.edu'), findsOneWidget);
+    expect(find.text('24 Market Street, Downtown'), findsOneWidget);
 
     await tester.tap(find.text('Online'));
     await tester.pump();

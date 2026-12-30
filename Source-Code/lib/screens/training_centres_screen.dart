@@ -7,6 +7,36 @@ class TrainingCentresScreen extends StatefulWidget {
   State<TrainingCentresScreen> createState() => _TrainingCentresScreenState();
 }
 
+class _ContactDetail extends StatelessWidget {
+  const _ContactDetail({
+    required this.icon,
+    required this.value,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String value;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(8),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 2),
+        child: Row(
+          children: [
+            Icon(icon, size: 17),
+            const SizedBox(width: 7),
+            Expanded(child: Text(value, overflow: TextOverflow.ellipsis)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _TrainingCentresScreenState extends State<TrainingCentresScreen> {
   bool _showNearby = true;
 
@@ -18,6 +48,9 @@ class _TrainingCentresScreenState extends State<TrainingCentresScreen> {
       rating: '4.8',
       reviews: '128 reviews',
       review: 'Great instructors and very practical lessons.',
+      phone: '+1 555 0101',
+      email: 'hello@skillhub.edu',
+      address: '24 Market Street, Downtown',
     ),
     (
       name: 'FutureTech Centre',
@@ -26,6 +59,9 @@ class _TrainingCentresScreenState extends State<TrainingCentresScreen> {
       rating: '4.6',
       reviews: '96 reviews',
       review: 'Helpful staff and a modern learning environment.',
+      phone: '+1 555 0102',
+      email: 'info@futuretech.edu',
+      address: '80 Innovation Avenue, West Campus',
     ),
     (
       name: 'Creative Learning Lab',
@@ -34,6 +70,9 @@ class _TrainingCentresScreenState extends State<TrainingCentresScreen> {
       rating: '4.9',
       reviews: '74 reviews',
       review: 'Excellent design courses with clear projects.',
+      phone: '+1 555 0103',
+      email: 'contact@creativelearning.edu',
+      address: '15 Arts Lane, City Center',
     ),
   ];
 
@@ -45,6 +84,9 @@ class _TrainingCentresScreenState extends State<TrainingCentresScreen> {
       rating: '4.9',
       reviews: '215 reviews',
       review: 'Flexible schedules and engaging live sessions.',
+      phone: '+1 555 0201',
+      email: 'learn@skillflow.online',
+      address: 'Online Campus, Remote',
     ),
     (
       name: 'Global Code Academy',
@@ -53,6 +95,9 @@ class _TrainingCentresScreenState extends State<TrainingCentresScreen> {
       rating: '4.7',
       reviews: '162 reviews',
       review: 'Strong coding support and useful course resources.',
+      phone: '+1 555 0202',
+      email: 'support@globalcode.online',
+      address: 'Virtual Campus, Worldwide',
     ),
     (
       name: 'Digital Skills Studio',
@@ -61,6 +106,9 @@ class _TrainingCentresScreenState extends State<TrainingCentresScreen> {
       rating: '4.8',
       reviews: '103 reviews',
       review: 'Creative workshops that were easy to follow.',
+      phone: '+1 555 0203',
+      email: 'hello@digitalstudio.online',
+      address: 'Virtual Studio, Worldwide',
     ),
   ];
 
@@ -137,6 +185,67 @@ class _TrainingCentresScreenState extends State<TrainingCentresScreen> {
                                 ),
                                 const SizedBox(height: 5),
                                 Text(centre.location),
+                                const SizedBox(height: 8),
+                                Container(
+                                  width: double.infinity,
+                                  padding: const EdgeInsets.all(10),
+                                  decoration: BoxDecoration(
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .surfaceContainerHighest,
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      _ContactDetail(
+                                        icon: Icons.phone_outlined,
+                                        value: centre.phone,
+                                        onTap: () {
+                                          ScaffoldMessenger.of(context)
+                                              .showSnackBar(
+                                                SnackBar(
+                                                  content: Text(
+                                                    'Call ${centre.phone}',
+                                                  ),
+                                                ),
+                                              );
+                                        },
+                                      ),
+                                      const SizedBox(height: 6),
+                                      _ContactDetail(
+                                        icon: Icons.email_outlined,
+                                        value: centre.email,
+                                        onTap: () {
+                                          ScaffoldMessenger.of(context)
+                                              .showSnackBar(
+                                                SnackBar(
+                                                  content: Text(
+                                                    'Email ${centre.email}',
+                                                  ),
+                                                ),
+                                              );
+                                        },
+                                      ),
+                                      const SizedBox(height: 6),
+                                      _ContactDetail(
+                                        icon: Icons.location_on_outlined,
+                                        value: centre.address,
+                                        onTap: () {
+                                          ScaffoldMessenger.of(context)
+                                              .showSnackBar(
+                                                SnackBar(
+                                                  content: Text(
+                                                    'Open ${centre.address}',
+                                                  ),
+                                                ),
+                                              );
+                                        },
+                                      ),
+                                    ],
+                                  ),
+                                ),
                                 const SizedBox(height: 5),
                                 Row(
                                   children: [
