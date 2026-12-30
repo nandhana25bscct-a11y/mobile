@@ -60,4 +60,28 @@ void main() {
     expect(materialApp.theme?.colorScheme.onPrimary, const Color(0xFFFFFFFF));
     expect(materialApp.theme?.colorScheme.brightness, Brightness.light);
   });
+
+  testWidgets('Login page validates and opens the app', (tester) async {
+    await tester.pumpWidget(const SkillFlowApp());
+    await tester.pump(const Duration(milliseconds: 1900));
+
+    await tester.tap(find.text('Login'));
+    await tester.pump();
+    expect(find.text('Welcome back'), findsOneWidget);
+    expect(find.byKey(const Key('loginEmailField')), findsOneWidget);
+    expect(find.byKey(const Key('loginPasswordField')), findsOneWidget);
+
+    await tester.enterText(
+      find.byKey(const Key('loginEmailField')),
+      'alex@example.com',
+    );
+    await tester.enterText(
+      find.byKey(const Key('loginPasswordField')),
+      'password123',
+    );
+    await tester.tap(find.byKey(const Key('loginButton')));
+    await tester.pump();
+
+    expect(find.text('Good morning'), findsOneWidget);
+  });
 }
