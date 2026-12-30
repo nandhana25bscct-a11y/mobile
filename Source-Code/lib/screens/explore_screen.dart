@@ -50,6 +50,27 @@ class _ExploreScreenState extends State<ExploreScreen> {
     ),
   ];
 
+  final _trainingCentres = const [
+    (
+      name: 'SkillHub Academy',
+      location: 'Downtown, 2.5 km',
+      fees: '\$120 / course',
+      rating: '4.8',
+    ),
+    (
+      name: 'FutureTech Centre',
+      location: 'West Campus, 4.1 km',
+      fees: '\$95 / course',
+      rating: '4.6',
+    ),
+    (
+      name: 'Creative Learning Lab',
+      location: 'City Center, 5.8 km',
+      fees: '\$150 / course',
+      rating: '4.9',
+    ),
+  ];
+
   @override
   void dispose() {
     _searchController.dispose();
@@ -190,6 +211,97 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   ),
                 ),
               ),
+          const SizedBox(height: 12),
+          Text(
+            'Training Centres',
+            style: Theme.of(context).textTheme.titleLarge
+                ?.copyWith(fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 12),
+          for (final centre in _trainingCentres)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Card(
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(20),
+                  onTap: () {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text('${centre.name} selected')),
+                    );
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        CircleAvatar(
+                          radius: 26,
+                          backgroundColor: Theme.of(context)
+                              .colorScheme
+                              .primaryContainer,
+                          child: Icon(
+                            Icons.school_outlined,
+                            color: Theme.of(context).colorScheme.primary,
+                          ),
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                centre.name,
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+                              Row(
+                                children: [
+                                  const Icon(
+                                    Icons.location_on_outlined,
+                                    size: 17,
+                                  ),
+                                  const SizedBox(width: 4),
+                                  Expanded(
+                                    child: Text(
+                                      centre.location,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 5),
+                              Row(
+                                children: [
+                                  const Icon(Icons.payments_outlined, size: 17),
+                                  const SizedBox(width: 4),
+                                  Text(centre.fees),
+                                  const Spacer(),
+                                  const Icon(
+                                    Icons.star,
+                                    size: 18,
+                                    color: Color(0xFFFFB300),
+                                  ),
+                                  const SizedBox(width: 4),
+                                  Text(
+                                    centre.rating,
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
         ],
       ),
     );
