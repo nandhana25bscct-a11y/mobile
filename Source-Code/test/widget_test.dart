@@ -2,8 +2,34 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:skill_flow/app.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:skill_flow/screens/course_details_screen.dart';
 
 void main() {
+  testWidgets('Course details shows fees duration and eligibility', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: CourseDetailsScreen(
+          title: 'Flutter App Development',
+          category: 'Development',
+          icon: Icons.phone_android,
+          fees: '\$149',
+          duration: '12 lessons',
+          eligibility: 'Beginners',
+        ),
+      ),
+    );
+
+    expect(find.text('Flutter App Development'), findsOneWidget);
+    expect(find.text('Fees'), findsOneWidget);
+    expect(find.text('\$149'), findsOneWidget);
+    expect(find.text('Duration'), findsOneWidget);
+    expect(find.text('12 lessons'), findsOneWidget);
+    expect(find.text('Eligibility'), findsOneWidget);
+    expect(find.text('Beginners'), findsOneWidget);
+    expect(find.byKey(const Key('enrollButton')), findsOneWidget);
+  });
   testWidgets('App shell renders navigation', (tester) async {
     await tester.pumpWidget(const SkillFlowApp());
     expect(find.text('SkillFlow'), findsOneWidget);

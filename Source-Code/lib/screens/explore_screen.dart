@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'course_details_screen.dart';
+
 class ExploreScreen extends StatefulWidget {
   const ExploreScreen({super.key});
 
@@ -27,6 +29,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
       icon: Icons.phone_android,
       level: 'Beginner',
       duration: '12 lessons',
+      fees: '\$149',
+      eligibility: 'Beginners',
     ),
     (
       title: 'UI/UX Design Basics',
@@ -34,6 +38,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
       icon: Icons.palette_outlined,
       level: 'Beginner',
       duration: '8 lessons',
+      fees: '\$89',
+      eligibility: 'Beginners',
     ),
     (
       title: 'Business Strategy',
@@ -41,6 +47,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
       icon: Icons.business_center_outlined,
       level: 'Intermediate',
       duration: '10 lessons',
+      fees: '\$129',
+      eligibility: '2+ years experience',
     ),
     (
       title: 'Data Analytics',
@@ -48,6 +56,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
       icon: Icons.bar_chart,
       level: 'Intermediate',
       duration: '14 lessons',
+      fees: '\$139',
+      eligibility: 'Basic statistics',
     ),
     (
       title: 'Python Programming',
@@ -55,6 +65,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
       icon: Icons.code,
       level: 'Beginner',
       duration: '16 lessons',
+      fees: '\$99',
+      eligibility: 'No experience needed',
     ),
     (
       title: 'Digital Marketing',
@@ -62,6 +74,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
       icon: Icons.campaign_outlined,
       level: 'Beginner',
       duration: '9 lessons',
+      fees: '\$79',
+      eligibility: 'Beginners',
     ),
     (
       title: 'Leadership Essentials',
@@ -69,6 +83,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
       icon: Icons.self_improvement,
       level: 'Advanced',
       duration: '7 lessons',
+      fees: '\$119',
+      eligibility: 'Working professionals',
     ),
   ];
 
@@ -226,8 +242,17 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 child: Card(
                   child: ListTile(
                     onTap: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('${course.title} selected')),
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => CourseDetailsScreen(
+                            title: course.title,
+                            category: course.category,
+                            icon: course.icon,
+                            fees: course.fees,
+                            duration: course.duration,
+                            eligibility: course.eligibility,
+                          ),
+                        ),
                       );
                     },
                     leading: CircleAvatar(child: Icon(course.icon)),
