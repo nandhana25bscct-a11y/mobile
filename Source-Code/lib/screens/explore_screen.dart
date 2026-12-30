@@ -13,6 +13,8 @@ class ExploreScreen extends StatefulWidget {
 class _ExploreScreenState extends State<ExploreScreen> {
   final _searchController = TextEditingController();
   String _selectedCategory = 'All';
+  String _selectedLocation = 'All';
+  String _selectedBudget = 'Any';
 
   final _categories = const [
     (title: 'Development', icon: Icons.code),
@@ -32,6 +34,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
       duration: '12 lessons',
       fees: '\$149',
       eligibility: 'Beginners',
+      location: 'Downtown',
     ),
     (
       title: 'UI/UX Design Basics',
@@ -41,6 +44,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
       duration: '8 lessons',
       fees: '\$89',
       eligibility: 'Beginners',
+      location: 'Online',
     ),
     (
       title: 'Business Strategy',
@@ -50,6 +54,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
       duration: '10 lessons',
       fees: '\$129',
       eligibility: '2+ years experience',
+      location: 'West Campus',
     ),
     (
       title: 'Data Analytics',
@@ -59,6 +64,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
       duration: '14 lessons',
       fees: '\$139',
       eligibility: 'Basic statistics',
+      location: 'City Center',
     ),
     (
       title: 'Python Programming',
@@ -68,6 +74,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
       duration: '16 lessons',
       fees: '\$99',
       eligibility: 'No experience needed',
+      location: 'Online',
     ),
     (
       title: 'Digital Marketing',
@@ -77,6 +84,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
       duration: '9 lessons',
       fees: '\$79',
       eligibility: 'Beginners',
+      location: 'Downtown',
     ),
     (
       title: 'Leadership Essentials',
@@ -86,6 +94,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
       duration: '7 lessons',
       fees: '\$119',
       eligibility: 'Working professionals',
+      location: 'Online',
     ),
   ];
 
@@ -116,6 +125,158 @@ class _ExploreScreenState extends State<ExploreScreen> {
     super.dispose();
   }
 
+  void _openFilters() {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (sheetContext) {
+        return StatefulBuilder(
+          builder: (context, setSheetState) {
+            return Padding(
+              padding: EdgeInsets.only(
+                left: 20,
+                right: 20,
+                top: 8,
+                bottom: MediaQuery.viewInsetsOf(context).bottom + 24,
+              ),
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      'Course Filters',
+                      style: Theme.of(context).textTheme.headlineSmall
+                          ?.copyWith(fontWeight: FontWeight.w800),
+                    ),
+                    const SizedBox(height: 20),
+                    const Text(
+                      'Category',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final category in const [
+                          'All',
+                          'Development',
+                          'Design',
+                          'Business',
+                          'Data',
+                          'Marketing',
+                          'Personal Growth',
+                        ])
+                          ChoiceChip(
+                            key: category == 'All'
+                                ? const Key('filterCategoryAll')
+                                : null,
+                            label: Text(category),
+                            selected: _selectedCategory == category,
+                            onSelected: (_) {
+                              setSheetState(() => _selectedCategory = category);
+                            },
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 20),
+                    const Text(
+                      'Location',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final location in const [
+                          'All',
+                          'Downtown',
+                          'West Campus',
+                          'City Center',
+                          'Online',
+                        ])
+                          ChoiceChip(
+                            key: location == 'Online'
+                                ? const Key('filterLocationOnline')
+                                : null,
+                            label: Text(location),
+                            selected: _selectedLocation == location,
+                            onSelected: (_) {
+                              setSheetState(() => _selectedLocation = location);
+                            },
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 20),
+                    const Text(
+                      'Budget',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final budget in const [
+                          'Any',
+                          'Under \$100',
+                          '\$100-\$130',
+                          'Over \$130',
+                        ])
+                          ChoiceChip(
+                            key: budget == 'Under \$100'
+                                ? const Key('filterBudgetUnder100')
+                                : null,
+                            label: Text(budget),
+                            selected: _selectedBudget == budget,
+                            onSelected: (_) {
+                              setSheetState(() => _selectedBudget = budget);
+                            },
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 24),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: OutlinedButton(
+                            onPressed: () {
+                              setSheetState(() {
+                                _selectedCategory = 'All';
+                                _selectedLocation = 'All';
+                                _selectedBudget = 'Any';
+                              });
+                              setState(() {});
+                            },
+                            child: const Text('Reset'),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: FilledButton(
+                            key: const Key('applyCourseFilters'),
+                            onPressed: () {
+                              setState(() {});
+                              Navigator.of(sheetContext).pop();
+                            },
+                            child: const Text('Apply'),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final query = _searchController.text.toLowerCase().trim();
@@ -126,7 +287,22 @@ class _ExploreScreenState extends State<ExploreScreen> {
           course.category.toLowerCase().contains(query);
       final matchesCategory =
           _selectedCategory == 'All' || course.category == _selectedCategory;
-      return matchesSearch && matchesCategory;
+      final matchesLocation =
+          _selectedLocation == 'All' || course.location == _selectedLocation;
+      final courseFee = int.parse(
+        course.fees.replaceAll(RegExp(r'[^0-9]'), ''),
+      );
+      final matchesBudget =
+          _selectedBudget == 'Any' ||
+          (_selectedBudget == 'Under \$100' && courseFee < 100) ||
+          (_selectedBudget == '\$100-\$130' &&
+              courseFee >= 100 &&
+              courseFee <= 130) ||
+          (_selectedBudget == 'Over \$130' && courseFee > 130);
+      return matchesSearch &&
+          matchesCategory &&
+          matchesLocation &&
+          matchesBudget;
     }).toList();
 
     return SafeArea(
@@ -157,6 +333,16 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       },
                     ),
                   ],
+          ),
+          const SizedBox(height: 12),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: OutlinedButton.icon(
+              key: const Key('courseFilterButton'),
+              onPressed: _openFilters,
+              icon: const Icon(Icons.tune),
+              label: const Text('Filters'),
+            ),
           ),
           const SizedBox(height: 20),
           Text(

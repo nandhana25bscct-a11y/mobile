@@ -4,8 +4,31 @@ import 'package:skill_flow/app.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:skill_flow/screens/course_details_screen.dart';
 import 'package:skill_flow/screens/training_centres_screen.dart';
+import 'package:skill_flow/screens/explore_screen.dart';
 
 void main() {
+  testWidgets('Course filters open and can apply a location and budget', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const MaterialApp(home: ExploreScreen()));
+
+    await tester.tap(find.byKey(const Key('courseFilterButton')));
+    await tester.pumpAndSettle();
+    expect(find.text('Course Filters'), findsOneWidget);
+    expect(find.byKey(const Key('filterLocationOnline')), findsOneWidget);
+    expect(find.byKey(const Key('filterBudgetUnder100')), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('filterLocationOnline')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('filterBudgetUnder100')));
+    await tester.pump();
+    await tester.ensureVisible(find.byKey(const Key('applyCourseFilters')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('applyCourseFilters')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Course Filters'), findsNothing);
+  });
   testWidgets('Training centres list shows nearby and online options', (
     tester,
   ) async {
