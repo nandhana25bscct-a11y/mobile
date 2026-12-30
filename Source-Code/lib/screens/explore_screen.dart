@@ -25,28 +25,50 @@ class _ExploreScreenState extends State<ExploreScreen> {
       title: 'Flutter App Development',
       category: 'Development',
       icon: Icons.phone_android,
+      level: 'Beginner',
+      duration: '12 lessons',
     ),
     (
       title: 'UI/UX Design Basics',
       category: 'Design',
       icon: Icons.palette_outlined,
+      level: 'Beginner',
+      duration: '8 lessons',
     ),
     (
       title: 'Business Strategy',
       category: 'Business',
       icon: Icons.business_center_outlined,
+      level: 'Intermediate',
+      duration: '10 lessons',
     ),
-    (title: 'Data Analytics', category: 'Data', icon: Icons.bar_chart),
-    (title: 'Python Programming', category: 'Development', icon: Icons.code),
+    (
+      title: 'Data Analytics',
+      category: 'Data',
+      icon: Icons.bar_chart,
+      level: 'Intermediate',
+      duration: '14 lessons',
+    ),
+    (
+      title: 'Python Programming',
+      category: 'Development',
+      icon: Icons.code,
+      level: 'Beginner',
+      duration: '16 lessons',
+    ),
     (
       title: 'Digital Marketing',
       category: 'Marketing',
       icon: Icons.campaign_outlined,
+      level: 'Beginner',
+      duration: '9 lessons',
     ),
     (
       title: 'Leadership Essentials',
       category: 'Personal Growth',
       icon: Icons.self_improvement,
+      level: 'Advanced',
+      duration: '7 lessons',
     ),
   ];
 
@@ -178,9 +200,16 @@ class _ExploreScreenState extends State<ExploreScreen> {
           ),
           const SizedBox(height: 20),
           Text(
-            'Courses',
+            'Available Skill Courses',
             style: Theme.of(context).textTheme.titleLarge
                 ?.copyWith(fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            '${filteredCourses.length} courses available',
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
           ),
           const SizedBox(height: 12),
           if (filteredCourses.isEmpty)
@@ -206,7 +235,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       course.title,
                       style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
-                    subtitle: Text(course.category),
+                    subtitle: Text(
+                      '${course.category} · ${course.level} · ${course.duration}',
+                    ),
                     trailing: const Icon(Icons.chevron_right),
                   ),
                 ),
