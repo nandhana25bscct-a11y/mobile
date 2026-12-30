@@ -16,6 +16,24 @@ void main() {
 
     await tester.tap(find.text('Get Started'));
     await tester.pump();
+    expect(find.text('Join SkillFlow'), findsOneWidget);
+    expect(find.byKey(const Key('nameField')), findsOneWidget);
+    expect(find.byKey(const Key('emailField')), findsOneWidget);
+    expect(find.byKey(const Key('phoneField')), findsOneWidget);
+    expect(find.byKey(const Key('passwordField')), findsOneWidget);
+
+    await tester.enterText(find.byKey(const Key('nameField')), 'Alex Learner');
+    await tester.enterText(
+      find.byKey(const Key('emailField')),
+      'alex@example.com',
+    );
+    await tester.enterText(find.byKey(const Key('phoneField')), '5551234567');
+    await tester.enterText(
+      find.byKey(const Key('passwordField')),
+      'password123',
+    );
+    await tester.tap(find.byKey(const Key('createAccountButton')));
+    await tester.pump();
     expect(find.text('Good morning'), findsOneWidget);
     expect(find.text('Explore'), findsOneWidget);
     expect(find.text('Saved'), findsOneWidget);

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'screens/explore_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/profile_screen.dart';
+import 'screens/registration_screen.dart';
 import 'screens/saved_screen.dart';
 import 'screens/splash_screen.dart';
 import 'screens/welcome_screen.dart';
@@ -19,6 +20,7 @@ class _SkillFlowAppState extends State<SkillFlowApp> {
   int _selectedIndex = 0;
   bool _showSplash = true;
   bool _showWelcome = true;
+  bool _showRegistration = false;
 
   @override
   Widget build(BuildContext context) {
@@ -39,8 +41,19 @@ class _SkillFlowAppState extends State<SkillFlowApp> {
           ? SplashScreen(onFinished: () => setState(() => _showSplash = false))
           : _showWelcome
           ? WelcomeScreen(
-              onGetStarted: () => setState(() => _showWelcome = false),
+              onGetStarted: () => setState(() {
+                _showWelcome = false;
+                _showRegistration = true;
+              }),
               onLogin: () => setState(() => _showWelcome = false),
+            )
+          : _showRegistration
+          ? RegistrationScreen(
+              onBack: () => setState(() {
+                _showRegistration = false;
+                _showWelcome = true;
+              }),
+              onRegistered: () => setState(() => _showRegistration = false),
             )
           : Scaffold(
               body: IndexedStack(index: _selectedIndex, children: destinations),
