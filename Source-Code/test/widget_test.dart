@@ -3,8 +3,22 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:skill_flow/app.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:skill_flow/screens/course_details_screen.dart';
+import 'package:skill_flow/screens/training_centres_screen.dart';
 
 void main() {
+  testWidgets('Training centres list shows nearby and online options', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const MaterialApp(home: TrainingCentresScreen()));
+
+    expect(find.text('Nearby'), findsOneWidget);
+    expect(find.text('Online'), findsOneWidget);
+    expect(find.text('SkillHub Academy'), findsOneWidget);
+
+    await tester.tap(find.text('Online'));
+    await tester.pump();
+    expect(find.text('SkillFlow Online'), findsOneWidget);
+  });
   testWidgets('Course details shows fees duration and eligibility', (
     tester,
   ) async {

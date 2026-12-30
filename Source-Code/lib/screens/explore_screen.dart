@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'course_details_screen.dart';
+import 'training_centres_screen.dart';
 
 class ExploreScreen extends StatefulWidget {
   const ExploreScreen({super.key});
@@ -268,10 +269,27 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 ),
               ),
           const SizedBox(height: 12),
-          Text(
-            'Training Centres',
-            style: Theme.of(context).textTheme.titleLarge
-                ?.copyWith(fontWeight: FontWeight.w700),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'Training Centres',
+                  style: Theme.of(context).textTheme.titleLarge
+                      ?.copyWith(fontWeight: FontWeight.w700),
+                ),
+              ),
+              TextButton(
+                key: const Key('viewTrainingCentresButton'),
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => const TrainingCentresScreen(),
+                    ),
+                  );
+                },
+                child: const Text('View all'),
+              ),
+            ],
           ),
           const SizedBox(height: 12),
           for (final centre in _trainingCentres)
