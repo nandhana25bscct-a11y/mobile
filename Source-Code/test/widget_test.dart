@@ -74,6 +74,10 @@ void main() {
     expect(find.text('+1 555 0101'), findsOneWidget);
     expect(find.text('hello@skillhub.edu'), findsOneWidget);
     expect(find.text('24 Market Street, Downtown'), findsOneWidget);
+    expect(
+      find.byKey(const Key('view_location_SkillHub Academy')),
+      findsOneWidget,
+    );
 
     await tester.tap(find.text('Online'));
     await tester.pump();

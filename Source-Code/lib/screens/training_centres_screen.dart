@@ -246,6 +246,38 @@ class _TrainingCentresScreenState extends State<TrainingCentresScreen> {
                                     ],
                                   ),
                                 ),
+                                const SizedBox(height: 12),
+                                SizedBox(
+                                  width: double.infinity,
+                                  child: OutlinedButton.icon(
+                                    key: Key('view_location_${centre.name}'),
+                                    onPressed: () {
+                                      ScaffoldMessenger.of(
+                                        context,
+                                      ).showSnackBar(
+                                        SnackBar(
+                                          content: Text(
+                                            '${centre.name}: ${centre.address}',
+                                          ),
+                                          action: SnackBarAction(
+                                            label: 'OK',
+                                            onPressed: () {},
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                    icon: const Icon(
+                                      Icons.map_outlined,
+                                      size: 19,
+                                    ),
+                                    label: const Text(
+                                      'View Location',
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                  ),
+                                ),
                                 const SizedBox(height: 5),
                                 Row(
                                   children: [
