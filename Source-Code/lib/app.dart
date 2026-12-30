@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'screens/explore_screen.dart';
+import 'screens/forgot_password_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/profile_screen.dart';
@@ -23,6 +24,7 @@ class _SkillFlowAppState extends State<SkillFlowApp> {
   bool _showWelcome = true;
   bool _showRegistration = false;
   bool _showLogin = false;
+  bool _showForgotPassword = false;
 
   @override
   Widget build(BuildContext context) {
@@ -67,6 +69,17 @@ class _SkillFlowAppState extends State<SkillFlowApp> {
                 _showWelcome = true;
               }),
               onLoggedIn: () => setState(() => _showLogin = false),
+              onForgotPassword: () => setState(() {
+                _showLogin = false;
+                _showForgotPassword = true;
+              }),
+            )
+          : _showForgotPassword
+          ? ForgotPasswordScreen(
+              onBack: () => setState(() {
+                _showForgotPassword = false;
+                _showLogin = true;
+              }),
             )
           : Scaffold(
               body: IndexedStack(index: _selectedIndex, children: destinations),

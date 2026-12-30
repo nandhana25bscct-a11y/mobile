@@ -84,4 +84,26 @@ void main() {
 
     expect(find.text('Good morning'), findsOneWidget);
   });
+
+  testWidgets('Forgot password page validates email', (tester) async {
+    await tester.pumpWidget(const SkillFlowApp());
+    await tester.pump(const Duration(milliseconds: 1900));
+
+    await tester.tap(find.text('Login'));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('forgotPasswordButton')));
+    await tester.pump();
+
+    expect(find.text('Reset your password'), findsOneWidget);
+    expect(find.byKey(const Key('forgotEmailField')), findsOneWidget);
+
+    await tester.enterText(
+      find.byKey(const Key('forgotEmailField')),
+      'alex@example.com',
+    );
+    await tester.tap(find.byKey(const Key('resetPasswordButton')));
+    await tester.pump();
+
+    expect(find.text('Password reset instructions sent'), findsOneWidget);
+  });
 }
